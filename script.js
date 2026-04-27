@@ -1,4 +1,3 @@
-// 1. Simulação de dados (Array de Objetos)
 const livrosEncontrados = [
     { id: 1, titulo: "O Hobbit", autor: "J.R.R. Tolkien", disponivel: true, capa: "https://m.media-amazon.com/images/I/91M9xPIf10L.jpg" },
     { id: 2, titulo: "1984", autor: "George Orwell", disponivel: false, capa: "https://m.media-amazon.com/images/I/81itQ81rqcL.jpg" },
@@ -6,13 +5,13 @@ const livrosEncontrados = [
     { id: 4, titulo: "Duna", autor: "Frank Herbert", disponivel: true, capa: "https://m.media-amazon.com/images/I/81zE42S56as.jpg" }
 ];
 
-// 2. Seleção do container
+
 const container = document.getElementById('resultadosBusca');
 
-// 3. Função para exibir os livros
+
 function exibirLivros(livros) {
     livros.forEach(livro => {
-        // Criar elementos
+        
         const card = document.createElement('div');
         card.classList.add('card-livro');
 
@@ -30,7 +29,7 @@ function exibirLivros(livros) {
         botao.textContent = "Reservar";
         botao.setAttribute('data-id', livro.id);
 
-        // Lógica de Disponibilidade
+        
         if (livro.disponivel) {
             status.textContent = "Disponível";
             status.classList.add('status-disponivel');
@@ -40,7 +39,6 @@ function exibirLivros(livros) {
             botao.disabled = true;
         }
 
-        // Interatividade: Event Listener para o botão
         botao.addEventListener('click', () => {
             botao.textContent = "Reservado!";
             botao.disabled = true;
@@ -61,3 +59,32 @@ function exibirLivros(livros) {
 
 // 4. Execução inicial
 exibirLivros(livrosEncontrados);
+
+// --- Nova função para criar a área de pesquisa via DOM ---
+function criarAreaPesquisa() {
+    const main = document.querySelector('main');
+
+    // 1. Criar o container da pesquisa
+    const pesquisaContainer = document.createElement('div');
+    pesquisaContainer.classList.add('pesquisa-container');
+
+    // 2. Criar o campo de input
+    const inputPesquisa = document.createElement('input');
+    inputPesquisa.setAttribute('type', 'text');
+    inputPesquisa.setAttribute('placeholder', 'Digite o nome do livro ou autor...');
+
+    // 3. Criar o botão de busca
+    const botaoBusca = document.createElement('button');
+    botaoBusca.textContent = "Buscar";
+    botaoBusca.classList.add('btn-busca'); // Classe extra para o CSS
+
+    // 4. Montar a estrutura
+    pesquisaContainer.appendChild(inputPesquisa);
+    pesquisaContainer.appendChild(botaoBusca);
+
+    // 5. Inserir no topo do <main> (antes de tudo que já existe lá)
+    main.prepend(pesquisaContainer);
+}
+
+// Chamar a função para ela construir a barra na tela
+criarAreaPesquisa();
